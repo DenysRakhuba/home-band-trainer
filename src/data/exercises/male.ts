@@ -1,13 +1,4 @@
-import {
-  BAR_7KG,
-  BENCH,
-  CHAIR,
-  DOOR_ANCHOR,
-  MAT,
-  band,
-  bandsTogether,
-  defineExercises,
-} from '../helpers';
+import { BENCH, CHAIR, DOOR_ANCHOR, MAT, band, bandsTogether, defineExercises } from '../helpers';
 
 /** Exercises of the male program, workouts A and B. */
 export const MALE_EXERCISES = defineExercises({
@@ -260,32 +251,29 @@ export const MALE_EXERCISES = defineExercises({
       [bandsTogether(5, 2), MAT],
     ],
   },
-  'band-hip-thrust': {
-    name: { en: 'Band Hip Thrust', uk: 'Сідничний міст з плечима на дивані з резинкою' },
+  'band-deadlift': {
+    name: { en: 'Band Deadlift', uk: 'Станова тяга з резинками' },
     category: 'strength',
     isLegDominant: true,
     cues: [
       {
-        en: 'Shoulders on the edge of the sofa, feet flat on the floor',
-        uk: 'Плечі на краю дивана, стопи на підлозі',
+        en: 'Stand on both bands, conventional or sumo stance, feet firmly centred on them',
+        uk: 'Станьте на обидві резинки, класична стійка або сумо, стопи надійно по центру',
       },
       {
-        en: 'Band across the hips, ends pinned to the floor by your hands',
-        uk: 'Резинка через стегна, кінці притиснуті руками до підлоги',
+        en: 'Push the hips back and bend the knees, back flat, grab the bands near your shins',
+        uk: 'Відведіть таз назад і зігніть коліна, спина рівна, візьміть резинки біля гомілок',
       },
       {
-        en: 'Drive the hips up until the body is level, squeeze the glutes',
-        uk: 'Піднімайте таз до горизонталі, стискайте сідниці',
+        en: 'Push the floor away and stand tall, squeeze the glutes at the top',
+        uk: 'Відштовхуйтеся від підлоги й випрямляйтеся, вгорі стисніть сідниці',
       },
       {
-        en: 'Chin tucked, don’t arch your lower back',
-        uk: 'Підборіддя до грудей, не прогинайте поперек',
+        en: 'Lower for 3 s, keeping the back flat',
+        uk: 'Опускайтеся 3 с, зберігаючи спину рівною',
       },
     ],
-    defaultEquipment: [
-      [band(5), BENCH],
-      [band(5), BAR_7KG, BENCH],
-    ],
+    defaultEquipment: [[bandsTogether(5, 3)], [bandsTogether(5, 4)]],
   },
   'band-one-arm-row': {
     name: { en: 'Band One-Arm Row', uk: 'Тяга резинки однією рукою в нахилі' },
@@ -318,25 +306,25 @@ export const MALE_EXERCISES = defineExercises({
     ],
     defaultEquipment: [[band(2)]],
   },
-  'pallof-press': {
-    name: { en: 'Pallof Press', uk: 'Жим Паллофа' },
+  'kneeling-band-crunch': {
+    name: { en: 'Kneeling Band Crunch', uk: 'Скручування на колінах з резинкою' },
     category: 'core',
     isLegDominant: false,
     cues: [
       {
-        en: 'Stand side-on to the door, band from the anchor at chest height',
-        uk: 'Станьте боком до дверей, резинка від анкера на рівні грудей',
+        en: 'Kneel facing the door, band from the anchor at the top, ends held by your head',
+        uk: 'Станьте на коліна обличчям до дверей, резинка від анкера вгорі, кінці тримайте біля голови',
       },
       {
-        en: 'Press straight forward and resist the rotation',
-        uk: 'Вижимайте прямо вперед, не дозволяючи корпусу повертатися',
+        en: 'Curl your torso towards your knees with your abs; don’t pull with your arms',
+        uk: 'Скручуйте корпус до колін силою преса, не тягніть руками',
       },
       {
-        en: 'Hold 2 s with arms straight, return to the chest',
-        uk: 'Затримка 2 с на прямих руках, поверніть до грудей',
+        en: 'Keep the hips still, return slowly',
+        uk: 'Таз не рухається, повертайтеся повільно',
       },
     ],
-    defaultEquipment: [[band(2, 3), DOOR_ANCHOR]],
+    defaultEquipment: [[band(2, 3), DOOR_ANCHOR, MAT]],
   },
   'side-plank': {
     name: { en: 'Side Plank', uk: 'Бокова планка' },

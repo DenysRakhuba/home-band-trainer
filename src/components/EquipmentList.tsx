@@ -60,7 +60,7 @@ export function EquipmentList({ equipment, testId, className = '', bandSize = 'm
       {equipment.map((setup, i) => (
         <Fragment key={i}>
           {i > 0 && <OrSeparator />}
-          <span className="inline-flex items-center gap-1.5">
+          <span className="inline-flex flex-wrap items-center gap-1.5">
             {visibleSetup(setup).map((opt, j) => (
               <Option key={j} option={opt} bandSize={bandSize} />
             ))}

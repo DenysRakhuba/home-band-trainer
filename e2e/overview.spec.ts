@@ -91,3 +91,22 @@ test.describe('workout overview', () => {
     await expect(overviewPage.band('male-A-8')).toHaveCount(0);
   });
 });
+
+test.describe('overview layout', () => {
+  for (const [profile, workout] of [
+    ['male', 'A'],
+    ['male', 'B'],
+    ['female', 'A'],
+    ['female', 'B'],
+  ] as const) {
+    test(`${profile} ${workout} fits a 375px phone without sideways scrolling`, async ({
+      page,
+      overviewPage,
+    }) => {
+      await page.setViewportSize({ width: 375, height: 812 });
+      await overviewPage.goto(profile, workout);
+      const width = await page.evaluate('document.documentElement.scrollWidth');
+      expect(width).toBe(375);
+    });
+  }
+});

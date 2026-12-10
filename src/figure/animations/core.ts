@@ -1,11 +1,11 @@
 import { FLOOR_Y } from '../rig';
-import { door, doorAnchor } from '../props';
-import { FRONT_STAND, QUADRUPED, SUPINE, farAngle, kf, pose } from '../poses';
+import { DOOR_ANCHOR, door } from '../props';
+import { QUADRUPED, STAND, SUPINE, farAngle, kf, pose } from '../poses';
 import type { FigureAnimation, FigurePose } from '../types';
 
 /** Ids of the core animations in this file. */
 export type CoreId =
-  'plank' | 'side-plank' | 'knee-side-plank' | 'pallof-press' | 'bird-dog' | 'dead-bug';
+  'plank' | 'side-plank' | 'knee-side-plank' | 'kneeling-band-crunch' | 'bird-dog' | 'dead-bug';
 
 /** Forearm plank: toes planted, elbows under the shoulders, forearms flat forward. */
 function plank(alpha: number): FigurePose {
@@ -55,17 +55,19 @@ function sidePlank(t: number, knees: boolean): FigurePose {
 }
 
 /**
- * Front view, standing side-on to a door at the left (seen edge-on), anchor at chest height;
- * hands together at the sternum, band pulling sideways.
+ * Kneeling crunch: facing the door, hands at the head, band from the top of the door.
+ * The legs are identical in both poses so the hips stay still while the torso curls.
  */
-const PALLOF_HANDS = { x: 100, y: 84 };
-const pallofIn = pose(FRONT_STAND, {
-  legs: { thigh: 172, shin: 176 },
-  arms: { upper: 160, lower: 300, len: 1, target: PALLOF_HANDS, bend: -1 },
+const crunchUp = pose(STAND, {
+  anchor: 'kneeNear',
+  root: { x: 92, y: FLOOR_Y },
+  torso: 12,
+  neck: 16,
+  legs: { thigh: 164, shin: 270, foot: 270 },
+  armNear: { target: { joint: 'head', dx: 7, dy: 1 }, bend: 1 },
+  armFar: { target: { joint: 'head', dx: 8, dy: 3 }, bend: 1 },
 });
-const pallofOut = pose(pallofIn, {
-  arms: { upper: 220, lower: 220, len: 0.36, target: { x: 100, y: 80 }, bend: -1 },
-});
+const crunchDown = pose(crunchUp, { torso: 88, neck: 140, spine: 9 });
 
 /** Bird dog: near arm and far leg extended, then the other pair. */
 const birdNear = pose(QUADRUPED, {
@@ -113,12 +115,12 @@ export const CORE_ANIMATIONS: Readonly<Record<CoreId, FigureAnimation>> = {
     keyframes: [kf(sidePlank(-66, true)), kf(sidePlank(-68, true))],
     props: [{ id: 'mat' }],
   },
-  'pallof-press': {
-    view: 'front',
-    durationMs: 3200,
-    keyframes: [kf(pallofIn, 200), kf(pallofOut, 1000)],
-    props: [door(PALLOF_HANDS.y, 'left')],
-    bands: [{ points: [doorAnchor(PALLOF_HANDS.y, 'left'), 'handNear'] }],
+  'kneeling-band-crunch': {
+    view: 'side',
+    durationMs: 3000,
+    keyframes: [kf(crunchUp, 200), kf(crunchDown, 500)],
+    props: [{ id: 'mat' }, door()],
+    bands: [{ points: [DOOR_ANCHOR, 'handNear'] }],
   },
   'bird-dog': {
     view: 'side',

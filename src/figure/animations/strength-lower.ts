@@ -11,7 +11,7 @@ export type StrengthLowerId =
   | 'band-single-leg-rdl'
   | 'bar-romanian-deadlift'
   | 'glute-bridge'
-  | 'band-hip-thrust'
+  | 'band-deadlift'
   | 'bar-glute-bridge';
 
 /** Squat pose at a given depth with arms given relative to the torso. */
@@ -108,22 +108,15 @@ const slRdlBottom = pose(slRdlTop, {
   armFar: { target: { x: SL_WALL_X - 3.5, y: 112 } },
 });
 
-/** Hip thrust: upper back on the sofa edge, feet planted, band across the hips held down by hand. */
-const THRUST_NECK = { x: SOFA_EDGE_X - 8, y: SOFA_TOP_Y - 4 };
-const THRUST_FEET = { x: 120, y: FLOOR_Y };
-const THRUST_HANDS = { x: 66, y: FLOOR_Y };
-const thrustDown: FigurePose = {
-  root: THRUST_NECK,
-  anchor: 'neck',
-  torso: -50,
-  neck: -70,
-  legNear: { thigh: 60, shin: 170, foot: 90, target: THRUST_FEET },
-  legFar: { thigh: 60, shin: 170, foot: 90, target: { x: THRUST_FEET.x - 2, y: FLOOR_Y } },
-  armNear: { upper: 150, lower: 150, target: THRUST_HANDS, bend: 1 },
-  armFar: { upper: 150, lower: 150, target: { x: THRUST_HANDS.x - 2, y: FLOOR_Y }, bend: 1 },
-};
-/** Hips up: knees, hips and shoulders in one straight line. */
-const thrustUp = pose(thrustDown, { torso: -90, neck: -80 });
+/** Deadlift: knees bend more than in the RDL, hands reach the shins; feet stay on the bands. */
+const deadliftTop = pose(STAND, { arms: { upper: 180, lower: 180 } });
+const deadliftBottom = pose(STAND, {
+  torso: 55,
+  neck: 60,
+  legs: { thigh: 118, shin: 205, foot: 90 },
+  armNear: { upper: 180, lower: 180 },
+  armFar: { upper: 182, lower: 182 },
+});
 
 /** Bar resting on the hip crease (hands hold it). */
 const BAR_ON_HIPS = { joint: 'pelvis', dx: 2, dy: -8 } as const;
@@ -178,12 +171,12 @@ export const STRENGTH_LOWER_ANIMATIONS: Readonly<Record<StrengthLowerId, FigureA
     keyframes: [kf(bridgeDown, 200), kf(bridgeUp, 600)],
     props: [{ id: 'mat' }],
   },
-  'band-hip-thrust': {
+  'band-deadlift': {
     view: 'side',
-    durationMs: 2800,
-    keyframes: [kf(thrustDown, 200), kf(thrustUp, 800)],
-    props: [SOFA_LEFT],
-    bands: [{ points: ['handNear', { joint: 'pelvis', dx: 1, dy: -6 }, 'handFar'] }],
+    durationMs: 3400,
+    keyframes: [kf(deadliftTop, 300), kf(deadliftBottom, 250)],
+    // Two bands combined: drawn thicker.
+    bands: [{ points: ['footNear', 'handNear'], width: 5 }],
   },
   'bar-glute-bridge': {
     view: 'side',

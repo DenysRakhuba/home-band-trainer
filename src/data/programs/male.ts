@@ -1,6 +1,5 @@
 import type { ExerciseId, GuidedStep, Program } from '@/types';
 import {
-  BAR_7KG,
   BENCH,
   CHAIR,
   DOOR_ANCHOR,
@@ -233,16 +232,13 @@ export const maleProgram: Program = {
         {
           kind: 'exercise',
           id: 'male-B-4',
-          exerciseId: 'band-hip-thrust',
+          exerciseId: 'band-deadlift',
           sets: 3,
-          dose: reps(12, 15),
-          equipment: [
-            [band(5), BENCH],
-            [band(5), BAR_7KG, BENCH],
-          ],
+          dose: reps(10, 15),
+          equipment: [[bandsTogether(5, 3)], [bandsTogether(5, 4)]],
           notes: {
-            en: 'Shoulders on the sofa, band across the hips pinned to the floor by your hands; add the 7 kg bar if needed.',
-            uk: 'Плечі на дивані, резинка через стегна притиснута руками до підлоги; за потреби додайте гриф 7 кг.',
+            en: 'Stand on both bands, conventional or sumo — whichever is more comfortable; 3 s lowering.',
+            uk: 'Стійте на обох резинках, класична чи сумо — як зручніше; опускання 3 с.',
           },
         },
         {
@@ -266,13 +262,13 @@ export const maleProgram: Program = {
         {
           kind: 'exercise',
           id: 'male-B-7',
-          exerciseId: 'pallof-press',
+          exerciseId: 'kneeling-band-crunch',
           sets: 3,
-          dose: repsPerSide(10),
-          equipment: [[band(2, 3), DOOR_ANCHOR]],
+          dose: reps(15, 20),
+          equipment: [[band(2, 3), DOOR_ANCHOR, MAT]],
           notes: {
-            en: 'From the door anchor at chest height, side-on to the door; pause 2 s with arms extended.',
-            uk: 'Від анкера на рівні грудей, боком до дверей; пауза 2 с на витягнутих руках.',
+            en: 'Kneeling, from the anchor at the top of the door. Hold the band ends by your head, curl the torso towards the knees with your abs; hips stay still.',
+            uk: 'На колінах, від анкера у верхній частині дверей. Кінці резинки біля голови, скручуйте корпус до колін пресом; таз не рухається.',
           },
         },
         {

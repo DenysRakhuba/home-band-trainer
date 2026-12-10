@@ -29,10 +29,10 @@ export const EXERCISE_IDS = [
   'bulgarian-split-squat',
   'band-pulldown',
   'band-floor-press',
-  'band-hip-thrust',
+  'band-deadlift',
   'band-one-arm-row',
   'band-lateral-raise',
-  'pallof-press',
+  'kneeling-band-crunch',
   'side-plank',
   // Female — mobility
   'cat-cow',
